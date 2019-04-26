@@ -3,6 +3,7 @@ Arduino实现空调遥控器的功能包含两部分：
 2. 然后控制Arduino，使Arduino发出相同的信号操控空调
 
 一、获取遥控器信号
+
 所需硬件：
 * Arduino UNO
 * CHQ1838D 红外接收头
@@ -10,4 +11,30 @@ Arduino实现空调遥控器的功能包含两部分：
 * 面包板
 * 跳线
 
-空调（以及电视等家电）的遥控器发出的是红外线信号（infrared，简称IR）。每一个状态对应一个信号编码，如：23度、制冷、强风 对应一个信号编码；23度、制冷、弱风则对应另外一个编码。我们使用**CHQ1838D 红外接收头**，接收空调遥控器的信号。CHQ1838D引脚示意图如下
+空调（以及电视等家电）的遥控器发出的是红外线信号（infrared，简称IR）。每一个状态对应一个信号编码，如：23度、制冷、强风这3个维度的组合对应一个信号编码；23度、制冷、弱风这3个维度的组合则对应另外一个编码。我们使用**CHQ1838D 红外接收头**，接收空调遥控器的信号。CHQ1838D引脚示意图如下:
+
+![](https://github.com/smoothwood/IoT_AirConditioner_Remote_Control/blob/master/img/CHQ1838D.jpg?raw=true)
+
+
+电路连接图如下：
+
+![](https://github.com/smoothwood/IoT_AirConditioner_Remote_Control/blob/master/img/IR_code_clone_circuit.jpg)
+
+代码部分：
+解析红外接收头需要用到IRremote库。首先打开Arduino开发环境，如果还未开发环境安装，可以去Arduino官网进行下载。有Mac OS，Windows和Linux不同版本的选择，根据需要下载相应的安装包进行安装（下载地址：https://www.arduino.cc/en/Main/Software）
+
+打开Arduino开发环境后选择Tools->Manage Libraries... 搜索“IRremote”， 选择“IRremote by shirriff” 进行安装。
+现在请用数据线将Arduino与电脑相连，然后在Arduino开发环境中选择File->Examples->IRremote->IRrecvDumpV2 文件，点击Upload按钮将打开的文件写入Arduino板子。
+写入代码完毕后，在Arduino开发环境中，打开串口监控：Tools->Serial Monitor，此时你可以拿着你的空调遥控器（我使用的是海尔的空调遥控器），对着红外接收头按一下开机按钮，你在监控界面里应该可以看到如下图所示的结果：
+![](https://github.com/smoothwood/IoT_AirConditioner_Remote_Control/blob/master/img/IR_code_incorrect.jpg)
+请注意截图中红框内所显示的消息，这条消息告诉我们，IR code太长，需要增加IRremoteInt.h文件中RAWBUF变量的值。这个文件在刚刚所安装的IRremote包中，在Mac上的路径是：/Users/当前用户/Documents/Arduino/libraries/IRremote/
+用编辑器打开此文件，找到代码行：
+#define RAWBUF  101 
+将101改为一个更大的值，最大可以是255，我们将其改成255，保存文件，**然后重启Arduino开发环境**，再次打开IRrecvDumpV2文件（File->Examples->IRremote->IRrecvDumpV2），重新将这个文件上传至Arduino板子。再重新打开Serial Monitor，拿着空调遥控器，对着红外接收头再按一下开机按钮，这时你可以看到监控界面里头记录下了完整的IR code：
+![](https://github.com/smoothwood/IoT_AirConditioner_Remote_Control/blob/master/img/IR_code_correct.jpg)
+有几点需要注意：
+1. 从以上截图中可以看到，我使用的这款海尔空调开机键对应的IR code对应于一个长度为229的数组，你需要将**unsigned int rawData[229]**后面的数组保存下来，在后面步骤中，我们要将这个数组中的值通过Arduino发送到空调。
+2. 不同的空调品牌或者型号这个数组的长度有可能不一样，这时正常的，在记录这个值的时候可以拿遥控器对着红外接收头多按几次，观察这个数组的长度，有些时候因为噪音（干扰），比如遥控器和接收头之间有遮挡，这个数组的长度会有所不同，请确保在无干扰的情况加记录IR code
+
+
+
