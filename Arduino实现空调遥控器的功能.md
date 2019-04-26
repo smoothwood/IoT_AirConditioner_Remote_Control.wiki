@@ -58,6 +58,7 @@ Arduino实现空调遥控器的功能包含两个步骤：
 打开Arduino开发环境，Arduino开发环境中选择File->Examples->IRremote->IRsendRawDemo,拷贝代码，新建一个Arduino文件[IRSender_ac](https://github.com/smoothwood/IoT_AirConditioner_Remote_Control/tree/master/code/IRSender_ac)，将所有代码拷贝到新建文件,用刚刚取得的数组，替换代码中32行中的数组，保存文件，将代码写入Arduino板子。
 
 现在你可以将你的红外发射二极管对准空调，每过五秒钟，你所截取的IR code就会被发送至空调。如果空调没有反应，请调整红外发射二极管的朝向，确保正对空调，且距离不要过远。
+在实际操作时，可以用电池盒给Arduino 供电，将电池盒、面包板以及Arduino 放置在一个硬板上，移动硬板，调整到空调的距离。硬板主要确保电路连接的稳定，如果用手直接拿着电池盒、面包板和Arduino，很难避免它们之间不会相对移动，又因为电路目前是通过跳线连接，跳线的移动可能会使发射出去的IR信号中夹杂噪音，从而导致发射出去的信号不能操控空调。
 
 下一节，我们将把刚刚做好的IR code发射电路接入AWS IoT。
 
