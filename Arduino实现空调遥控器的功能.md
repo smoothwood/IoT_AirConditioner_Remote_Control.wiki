@@ -37,6 +37,7 @@ Arduino实现空调遥控器的功能包含两个步骤：
 1. 从以上截图中可以看到，我使用的这款海尔空调开机键对应的IR code是一个长度为229的数组，我们需要将**unsigned int rawData[229]**后面的数组保存下来，在后面步骤中，我们要将这个数组中的值通过Arduino发送到空调。
 2. 不同的空调品牌或者型号这个数组的长度有可能不一样，这时正常的，在记录这个值的时候可以拿遥控器对着红外接收头多按几次，观察这个数组的长度变化，有些时候因为噪音（干扰），比如遥控器和接收头之间有遮挡，这个数组的长度会有所不同，请确保在无干扰的情况下记录IR code。
 3. 你可能会想到一个问题，如果你家遥控器发出的IR code的长度大于了255怎么办,请参见[这篇文章](https://www.analysir.com/blog/2014/03/19/air-conditioners-problems-recording-long-infrared-remote-control-signals-arduino/)，在这篇文章介绍了如何支持800+的数组长度，你也可以直接从这里[下载源代码](https://www.analysir.com/blog/wp-content/uploads/2014/03/Arduino_Record_Long_AirConditioner_Infrared_Signals_10.txt)，并将其放到一个新建的Arduino文件中，并写入Arduino板子。需要注意的是，使用此代码，**需要将CHQ1838D的引脚连接到2号口**。我将以上源码中的54行注释掉了，以便可以方便的将串口监控中的结果拷贝到数组中使用。我修改过的代码[可在这里找到](https://github.com/smoothwood/IoT_AirConditioner_Remote_Control/tree/master/code/Arduino_Record_Long_AirConditioner_Infrared_Signals)。
+
 4.也许你已经观察到了，多次按同一个遥控器上的键（比如开机键），每次取得的IR code是不同的，但是仔细观察几次得到的数组后会发现，尽管几次得到的数组中对应位置的数字也许不同，但是他们的差值确实很小的，数组中的数字其实表示的是高低电平信号持续的时间，持续的时间是可以有误差的，只要误差在范围之类，其IR code（整个数组）表示的意义就是一样的。
 
 二、Arduino发射IR code
