@@ -24,7 +24,7 @@ Arduino实现空调遥控器的功能包含两个步骤：
 解析红外接收头收到的数据需要用到IRremote库。首先打开Arduino开发环境，如果还未开发环境安装，可以去Arduino官网进行下载。有Mac OS，Windows和Linux不同版本的选择，根据需要下载相应的安装包进行安装（下载地址：https://www.arduino.cc/en/Main/Software）
 
 打开Arduino开发环境后选择Tools->Manage Libraries... 搜索“IRremote”， 选择“IRremote by shirriff” 进行安装。
-现在请用数据线将Arduino与电脑相连，然后在Arduino开发环境中选择File->Examples->IRremote->IRrecvDumpV2 文件，点击Upload按钮将打开的文件写入Arduino板子。
+现在请用数据线将Arduino与电脑相连，然后在Arduino开发环境中选择File->Examples->IRremote->IRrecvDumpV2 文件，点击Upload按钮将打开的文件写入Arduino板子（你也可以新建一个Arduino文件，比如[IRReader_ac](https://github.com/smoothwood/IoT_AirConditioner_Remote_Control/tree/master/code/IRReader_ac)，将IRrecvDumpV2中代码原样拷贝过去）。
 写入代码完毕后，在Arduino开发环境中，打开串口监控：Tools->Serial Monitor，此时你可以拿着你的空调遥控器（我使用的是海尔的空调遥控器），对着红外接收头按一下开机按钮，你在监控界面里应该可以看到如下图所示的结果：
 ![](https://github.com/smoothwood/IoT_AirConditioner_Remote_Control/blob/master/img/IR_code_incorrect.jpg)
 请注意截图中红框内所显示的消息，这条消息告诉我们，IR code太长，需要增加IRremoteInt.h文件中RAWBUF变量的值。这个文件在刚刚所安装的IRremote包中，在Mac上的路径是：/Users/当前用户/Documents/Arduino/libraries/IRremote/
@@ -45,9 +45,24 @@ Arduino实现空调遥控器的功能包含两个步骤：
 所需硬件：
 * Arduino UNO
 * 红外线发射二极管
+* 90欧电阻一个（或相近阻值电阻）
 * 跳线
 * 面包板
-* 跳线
+
+电路图如下：
+![](https://github.com/smoothwood/IoT_AirConditioner_Remote_Control/blob/master/img/IR_code_sender_circuit.png)
+
+代码部分：
+
+打开Arduino开发环境，Arduino开发环境中选择File->Examples->IRremote->IRsendRawDemo,拷贝代码，新建一个Arduino文件[IRSender_ac](https://github.com/smoothwood/IoT_AirConditioner_Remote_Control/tree/master/code/IRSender_ac)，将所有代码拷贝到新建文件,用刚刚取得的数组，替换代码中32行中的数组，保存文件，将代码写入Arduino板子。
+
+现在你可以将你的红外发射二极管对准空调，每过五秒钟，你所截取的IR code就会被发送至空调。如果空调没有反应，请调整红外发射二极管的朝向，确保正对空调，且距离不要过远。
+
+下一节，我们将把刚刚做好的IR code发射电路接入AWS IoT。
+
+有问题请发送邮件到 ycm@outlook.com
+
+
 
 
 
