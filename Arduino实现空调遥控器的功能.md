@@ -21,7 +21,7 @@ Arduino实现空调遥控器的功能包含两个步骤：
 
 代码部分：
 
-解析红外接收头收到的数据需要用到IRremote库。首先打开Arduino开发环境，如果还未开发环境安装，可以去Arduino官网进行下载。有Mac OS，Windows和Linux不同版本的选择，根据需要下载相应的安装包进行安装（下载地址：https://www.arduino.cc/en/Main/Software）
+解析红外接收头收到的数据需要用到IRremote库。首先打开Arduino开发环境，如果还未安装开发环境，可以去Arduino官网进行下载。有Mac OS，Windows和Linux不同版本的选择，根据需要下载相应的安装包进行安装（下载地址：https://www.arduino.cc/en/Main/Software）
 
 打开Arduino开发环境后选择Tools->Manage Libraries... 搜索“IRremote”， 选择“IRremote by shirriff” 进行安装。
 现在请用数据线将Arduino与电脑相连，然后在Arduino开发环境中选择File->Examples->IRremote->IRrecvDumpV2 文件，点击Upload按钮将打开的文件写入Arduino板子（你也可以新建一个Arduino文件，比如[IRReader_ac](https://github.com/smoothwood/IoT_AirConditioner_Remote_Control/tree/master/code/IRReader_ac)，将IRrecvDumpV2中代码原样拷贝过去）。
