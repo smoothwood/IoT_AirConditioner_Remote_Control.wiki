@@ -7,5 +7,5 @@
 该项目包含以下3个部分：
 
 1. [Arduino实现空调遥控器的功能](https://github.com/smoothwood/IoT_AirConditioner_Remote_Control/wiki/Arduino%E5%AE%9E%E7%8E%B0%E7%A9%BA%E8%B0%83%E9%81%A5%E6%8E%A7%E5%99%A8%E7%9A%84%E5%8A%9F%E8%83%BD)
-1. 将Arduino接入IoT，在这个项目中使用AWS IoT平台
+1. 将电路接入AWS IoT平台
 1. 通过手机于AWS IoT进行交互，从而控制Arduino空调遥控器，手机App部分将使用Flutter实现
