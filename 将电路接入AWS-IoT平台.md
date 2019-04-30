@@ -15,7 +15,7 @@ http://arduino.esp8266.com/stable/package_esp8266com_index.json
 
 ![](https://github.com/smoothwood/IoT_AirConditioner_Remote_Control/blob/master/img/board_port_setting.jpg)
 
-5.这时你可以看一下代码是否可以被写入ESP12-E，从而检测连接是否成功。选择Arduino IDE->File->Examples->ESP8266->Blink文件，并写入ESP12-E，如果之前的配置正确，你可以看到ESP-12E上的小灯开始闪烁。
+5. 这时你可以看一下代码是否可以被写入ESP12-E，从而检测连接是否成功。选择Arduino IDE->File->Examples->ESP8266->Blink文件，并写入ESP12-E，如果之前的配置正确，你可以看到ESP-12E上的小灯开始闪烁。
 
 二、在AWS IoT上新建Thing
 这里省略如何注册AWS账号的步骤，假设你已经有一个AWS的账号，如果还没有AWS账号，你可以根据网上的教程或者说明注册一个。
@@ -71,6 +71,7 @@ MQTT被广泛使用在物联网通信中，我们这个项目就是使用MQTT让
 ![](https://github.com/smoothwood/IoT_AirConditioner_Remote_Control/blob/master/img/aws_iot_publish_topic.jpg)
 然后点击Publish to topic 按钮，这时，在Arduino IDE 的Serial Monitor窗口中，可以看到AWS IoT发送过来的消息，如下图：
 ![](https://github.com/smoothwood/IoT_AirConditioner_Remote_Control/blob/master/img/message_from_aws_iot.jpg)
+
 至此，ESP12-E与AWS IoT的通信完成了，下面我们将在ESP12-E上实现发射IR code的功能。
 
 四、 ESP12-E发射IR code
