@@ -27,14 +27,50 @@ http://arduino.esp8266.com/stable/package_esp8266com_index.json
 6. 回到AWS首页，在**Find Services**中输入IAM并选中，进入Identity and Access Management管理界面。
 7. 在左边菜单中选择Users，然后在右边窗口中选择Add user。
 8. User name 我们输入AirConditionerUser，Access Type选择Programmatic access，点击Next按钮。
-9. 选择Attach existing policies directly，然后点击Create policy按钮，在新弹出的页面中，设置如下图，Service选择IoT，Actions选择All IoT actions (iot:*)，Resources选择All Resources，然后点击Review policy，给这个policy一个名字，这里就叫AirConditionerPolicy吧。然后点击Create policy按钮**注意：在真实项目中，这么设置policy相当凶险，拥有这个policy的用户权限极大，所以请根据你的实际情况在真实项目中设置合理的policy。**
+9. 选择Attach existing policies directly，然后点击Create policy按钮，在新弹出的页面中，设置如下图，Service选择IoT，Actions选择All IoT actions (iot:*)，Resources选择All Resources，然后点击Review policy，给这个policy一个名字，这里就叫AirConditionerPolicy吧。然后点击Create policy按钮
+**注意：在真实项目中，这么设置policy相当凶险，拥有这个policy的用户权限极大，所以请根据你的实际情况在真实项目中设置合理的policy。**
 ![](https://github.com/smoothwood/IoT_AirConditioner_Remote_Control/blob/master/img/aws_IAM_policy.jpg)
 10. 回到刚刚添加用户的页面，刷新一下，你讲看到AirConditionerPolicy出现在下面的Policy 列表中，选择它，并点击Next按钮，在下一个页面中也直接点击Next按钮，然后再点击Create user按钮。
 11. 用户创建完成，你将看到Access key ID和Secret access key两个值，请拷贝下来，你也可以下载csv文件。这两个值在ESP-12E访问AWS IoT的时候需要使用。
-12. 回到AWS IoT，在左边菜单中选择Manage->Things，在右边窗口中选择我们刚刚创建的Thing：AirConditioner，然后点击Interact，然后可以看到如下图所示的界面，请记录红框中的值，后面需要使用。
+12. 回到IoT Core，在左边菜单中选择Manage->Things，在右边窗口中选择我们刚刚创建的Thing：AirConditioner，然后点击Interact，然后可以看到如下图所示的界面，请记录红框中的值，后面需要使用。
 ![](https://github.com/smoothwood/IoT_AirConditioner_Remote_Control/blob/master/img/aws_iot_interact_info.jpg)
-13. 
+
+三、配置ESP-12E使用MQTT
+MQTT被广泛使用在物联网通信中，我们这个项目就是使用MQTT让ESP12-E和AWS IoT进行通讯。MQTT协议的具体内容请在网上查找，基本上MQTT是使用订阅/发布的方式进行信息传输。一个叫Broker的东西会来管理订阅和发布。订阅和发布时基于Topic的，你可以定义Topic（一个或多个都可以），但凡订阅了这个Topic的客户端，当有新消息发布到这个Topic的时候，Broker就会向所有订阅了这个Topic的客户端进行广播。在咱们这个项目中，AWS IoT扮演Broker的角色，用来控制空调的手机是消息的发布者，而ESP12-E则是消息的订阅者。
+要使ESP-12E可以与AWS IoT进行通信，我们首先需要安装几个额外的库。
+1. 请访问这个页面（https://github.com/odelot/aws-mqtt-websockets），根据说明，依次在Arduino IDE中安装如下几个库：
+* aws-sdk-arduino：https://github.com/odelot/aws-sdk-arduino
+* arduinoWebSockets：https://github.com/Links2004/arduinoWebSockets
+* PubSubClient ：https://github.com/knolleary/pubsubclient
+* aws-mqtt-websockets：https://github.com/odelot/aws-mqtt-websockets
+安装方式为在git hub中下载这几个库的zip包，如下图：
+![](https://github.com/smoothwood/IoT_AirConditioner_Remote_Control/blob/master/img/download_library.jpg)
+然后回到Arduino IDE->Sketch->Include Library->Add ZIP Library... 选择你刚刚下载的zip文件，库就安装好了。请依照这个步骤，安装上面的4个库。
+2. 在Arduino IDE 中新建一个文件esp12e-aws-iot.uno，然后将Arduino IDE->File->Examples->aws-mqtt-websockets-master->aws-mqtt-websockets-example-pubsubclient中的代码拷贝到这个文件，然后用上面11， 12步中记录的值替换以下代码中的值：
 
 
+`char aws_endpoint[]    = "your-endpoint.iot.eu-west-1.amazonaws.com";`
+
+`char aws_key[]         = "your-iam-key";`
+
+`char aws_secret[]      = "your-iam-secret-key";`
+
+`char aws_region[]      = "eu-west-1";`
+
+`const char* aws_topic  = "$aws/things/your-device/shadow/update";`
 
 
+用你正在使用的WI-FI连接信息，替换以下两行代码中的值：
+
+`char wifi_ssid[]       = "your-ssid";`
+
+`char wifi_password[]   = "your-password";`
+
+3. 一切就绪，下面可以将你的代码上传到ESP12-E了，上传完毕之后，在Arduino IDE中打开Serial Monitor， Tools->Serial Monitor。
+4. 回到IoT Core，在左边菜单中选择Test，在右边界面中选择Publish to a topic，然后将上面第12步中的：$aws/things/AirConditioner/shadow/update 值填入，如下图：
+![](https://github.com/smoothwood/IoT_AirConditioner_Remote_Control/blob/master/img/aws_iot_publish_topic.jpg)
+然后点击Publish to topic 按钮，这时，在Arduino IDE 的Serial Monitor窗口中，可以看到AWS IoT发送过来的消息，如下图：
+![](https://github.com/smoothwood/IoT_AirConditioner_Remote_Control/blob/master/img/message_from_aws_iot.jpg)
+至此，ESP12-E与AWS IoT的通信完成了，下面我们将在ESP12-E上实现发射IR code的功能。
+
+四、 ESP12-E发射IR code
