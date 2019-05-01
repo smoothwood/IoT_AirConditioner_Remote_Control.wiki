@@ -79,4 +79,5 @@ MQTT被广泛使用在物联网通信中，我们这个项目就是使用MQTT让
 1. 打开Arduino IDE->Tools->Manage Libraries...查找IRremoteESP8266并安装，如下图：
 ![](https://github.com/smoothwood/IoT_AirConditioner_Remote_Control/blob/master/img/IRremoteESP8266_library.jpg)
 
-2. 新建一个Arduino文件：IRSender_ac_esp12-E.uno，将这个链接中的代码拷贝进去（https://github.com/smoothwood/IoT_AirConditioner_Remote_Control/blob/master/code/IRSender_ac_esp12-E/IRSender_ac_esp12-E.ino），注意，请将42行中的数组，替换成你需要发送到你家空调的IR信号数组。
+2. 新建一个Arduino文件：IRSender_ac_esp12-E.uno，将这个链接中的代码拷贝进去（https://github.com/smoothwood/IoT_AirConditioner_Remote_Control/blob/master/code/IRSender_ac_esp12-E/IRSender_ac_esp12-E.ino）
+注意，请将42行中的数组，替换成你需要发送到你家空调的IR信号数组。
