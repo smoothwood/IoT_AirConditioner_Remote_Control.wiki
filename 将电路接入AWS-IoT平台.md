@@ -38,7 +38,8 @@ http://arduino.esp8266.com/stable/package_esp8266com_index.json
 三、配置ESP-12E使用MQTT
 MQTT被广泛使用在物联网通信中，我们这个项目就是使用MQTT让ESP12-E和AWS IoT进行通讯。MQTT协议的具体内容请在网上查找，基本上MQTT是使用订阅/发布的方式进行信息传输。一个叫Broker的东西会来管理订阅和发布。订阅和发布时基于Topic的，你可以定义Topic（一个或多个都可以），但凡订阅了这个Topic的客户端，当有新消息发布到这个Topic的时候，Broker就会向所有订阅了这个Topic的客户端进行广播。在咱们这个项目中，AWS IoT扮演Broker的角色，用来控制空调的手机是消息的发布者，而ESP12-E则是消息的订阅者。
 要使ESP-12E可以与AWS IoT进行通信，我们首先需要安装几个额外的库。
-1. 请访问这个页面（https://github.com/odelot/aws-mqtt-websockets），根据说明，依次在Arduino IDE中安装如下几个库：
+1. 请访问这个页面https://github.com/odelot/aws-mqtt-websockets
+根据说明，依次在Arduino IDE中安装如下几个库：
 * aws-sdk-arduino：https://github.com/odelot/aws-sdk-arduino
 * arduinoWebSockets：https://github.com/Links2004/arduinoWebSockets
 * PubSubClient ：https://github.com/knolleary/pubsubclient
