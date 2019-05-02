@@ -1,3 +1,4 @@
+注：这一节使用Arduino Uno讲述收发IR code的原理，如果对这部分知识已经熟悉，可直接进入下一节的学习[将电路接入AWS-IoT平台](https://github.com/smoothwood/IoT_AirConditioner_Remote_Control/wiki/%E5%B0%86%E7%94%B5%E8%B7%AF%E6%8E%A5%E5%85%A5AWS-IoT%E5%B9%B3%E5%8F%B0)
 Arduino实现空调遥控器的功能包含两个步骤：
 1. 首先需要获取空调遥控器发出的信号，比如开机、关机、设置温度等
 2. 然后控制Arduino，使Arduino发出相同的信号操控空调
@@ -25,7 +26,7 @@ Arduino实现空调遥控器的功能包含两个步骤：
 
 打开Arduino开发环境后选择Tools->Manage Libraries... 搜索“IRremote”， 选择“IRremote by shirriff” 进行安装。
 现在请用数据线将Arduino与电脑相连，然后在Arduino开发环境中选择File->Examples->IRremote->IRrecvDumpV2 文件，点击Upload按钮将打开的文件写入Arduino板子（你也可以新建一个Arduino文件，比如[IRReader_ac](https://github.com/smoothwood/IoT_AirConditioner_Remote_Control/tree/master/code/IRReader_ac)，将IRrecvDumpV2中代码原样拷贝过去）。
-写入代码完毕后，在Arduino开发环境中，打开串口监控：Tools->Serial Monitor，此时你可以拿着你的空调遥控器（我使用的是海尔的空调遥控器），对着红外接收头按一下开机按钮，你在监控界面里应该可以看到如下图所示的结果：
+写入代码完毕后，在Arduino开发环境中，打开串口监控：Tools->Serial Monitor（波特率选择9600），此时你可以拿着你的空调遥控器（我使用的是海尔的空调遥控器），对着红外接收头按一下开机按钮，你在监控界面里应该可以看到如下图所示的结果：
 ![](https://github.com/smoothwood/IoT_AirConditioner_Remote_Control/blob/master/img/IR_code_incorrect.jpg)
 请注意截图中红框内所显示的消息，这条消息告诉我们，IR code太长，需要增加IRremoteInt.h文件中RAWBUF变量的值。这个文件在刚刚所安装的IRremote包中，在Mac上的路径是：/Users/当前用户/Documents/Arduino/libraries/IRremote/
 用编辑器打开此文件，找到代码行：
