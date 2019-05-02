@@ -90,7 +90,7 @@ MQTT被广泛使用在物联网通信中，我们这个项目就是使用MQTT让
 
 实物连接图如下：
 
-https://github.com/smoothwood/IoT_AirConditioner_Remote_Control/blob/master/img/IR_code_sender-esp12-e_circuit.JPG
+![](https://github.com/smoothwood/IoT_AirConditioner_Remote_Control/blob/master/img/IR_code_sender-esp12-e_circuit.JPG)
 
 要使ESP12-E发射IR code，我们还需要安装一个库
 1. 打开Arduino IDE->Tools->Manage Libraries...查找IRremoteESP8266并安装，如下图：
@@ -105,12 +105,14 @@ https://github.com/smoothwood/IoT_AirConditioner_Remote_Control/blob/master/code
 https://github.com/smoothwood/IoT_AirConditioner_Remote_Control/blob/master/code/esp12e-aws-iot/esp12e-aws-iot.ino
 
 请注意修改以下代码行的值，注意，这里的topic我使用的是airconditionertopic，请在AWS IoT 中publish 消息的时候相应的修改topic
-char wifi_ssid[]       = "your ssid";
-char wifi_password[]   = "you wifi password";
-char aws_endpoint[]    = "xxxxxx.iot.ap-northeast-1.amazonaws.com";
-char aws_key[]         = "aws IAM access key";
-char aws_secret[]      = "aws IAM secret access key";
-char aws_region[]      = "ap-northeast-1";
-const char* aws_topic  = "airconditionertopic"; // set topic, publish message to this topic
+`char wifi_ssid[]       = "your ssid";`
+`char wifi_password[]   = "you wifi password";`
+`char aws_endpoint[]    = "xxxxxx.iot.ap-northeast-1.amazonaws.com";`
+`char aws_key[]         = "aws IAM access key";`
+`char aws_secret[]      = "aws IAM secret access key";`
+`char aws_region[]      = "ap-northeast-1";`
+`const char* aws_topic  = "airconditionertopic"; // set topic, publish message to this topic`
 
 
+在下一节中，我们将使用Flutter创建一个手机App，用于和AWS IoT交互，从而控制ESP12-E，最终实现远程控制家中的空调
+有问题请发送邮件至 ycm@outlook.com
