@@ -36,6 +36,7 @@ http://arduino.esp8266.com/stable/package_esp8266com_index.json
 ![](https://github.com/smoothwood/IoT_AirConditioner_Remote_Control/blob/master/img/aws_iot_interact_info.jpg)
 
 三、配置ESP-12E使用MQTT
+
 MQTT被广泛使用在物联网通信中，我们这个项目就是使用MQTT让ESP12-E和AWS IoT进行通讯。MQTT协议的具体内容请在网上查找，基本上MQTT是使用订阅/发布的方式进行信息传输。一个叫Broker的东西会来管理订阅和发布。订阅和发布时基于Topic的，你可以定义Topic（一个或多个都可以），但凡订阅了这个Topic的客户端，当有新消息发布到这个Topic的时候，Broker就会向所有订阅了这个Topic的客户端进行广播。在咱们这个项目中，AWS IoT扮演Broker的角色，用来控制空调的手机是消息的发布者，而ESP12-E则是消息的订阅者。
 要使ESP-12E可以与AWS IoT进行通信，我们首先需要安装几个额外的库。
 1. 请访问这个页面https://github.com/odelot/aws-mqtt-websockets
@@ -67,7 +68,7 @@ MQTT被广泛使用在物联网通信中，我们这个项目就是使用MQTT让
 
 `char wifi_password[]   = "your-password";`
 
-3. 一切就绪，下面可以将你的代码上传到ESP12-E了，上传完毕之后，在Arduino IDE中打开Serial Monitor， Tools->Serial Monitor。
+3. 一切就绪，下面可以将你的代码上传到ESP12-E了，上传完毕之后，在Arduino IDE中打开Serial Monitor， Tools->Serial Monitor （波特率选择115200）。
 4. 回到IoT Core，在左边菜单中选择Test，在右边界面中选择Publish to a topic，然后将上面第12步中的：$aws/things/AirConditioner/shadow/update 值填入，如下图：
 ![](https://github.com/smoothwood/IoT_AirConditioner_Remote_Control/blob/master/img/aws_iot_publish_topic.jpg)
 然后点击Publish to topic 按钮，这时，在Arduino IDE 的Serial Monitor窗口中，可以看到AWS IoT发送过来的消息，如下图：
@@ -76,6 +77,21 @@ MQTT被广泛使用在物联网通信中，我们这个项目就是使用MQTT让
 至此，ESP12-E与AWS IoT的通信完成了，下面我们将在ESP12-E上实现发射IR code的功能。
 
 四、 ESP12-E发射IR code
+所需硬件：
+* ESP-12E（NodeMCU 1.0）
+* 红外线发射二极管
+* 90欧电阻一个（或相近阻值电阻）
+* 跳线
+* 面包板
+
+电路图如下：
+
+![](https://github.com/smoothwood/IoT_AirConditioner_Remote_Control/blob/master/img/IR_code_sender-esp12-e_circuit.png)
+
+实物连接图如下：
+
+https://github.com/smoothwood/IoT_AirConditioner_Remote_Control/blob/master/img/IR_code_sender-esp12-e_circuit.JPG
+
 要使ESP12-E发射IR code，我们还需要安装一个库
 1. 打开Arduino IDE->Tools->Manage Libraries...查找IRremoteESP8266并安装，如下图：
 ![](https://github.com/smoothwood/IoT_AirConditioner_Remote_Control/blob/master/img/IRremoteESP8266_library.jpg)
@@ -84,3 +100,17 @@ MQTT被广泛使用在物联网通信中，我们这个项目就是使用MQTT让
 https://github.com/smoothwood/IoT_AirConditioner_Remote_Control/blob/master/code/IRSender_ac_esp12-E/IRSender_ac_esp12-E.ino
 
 注意，请将42行中的数组，替换成你需要发送到你家空调的IR信号数组。
+
+调试成功后，这一节的最后一步是将与AWS IoT交互的代码与ESP12-E发射IRCode的代码进行合并，最终合并后的代码可在这里找到:
+https://github.com/smoothwood/IoT_AirConditioner_Remote_Control/blob/master/code/esp12e-aws-iot/esp12e-aws-iot.ino
+
+请注意修改以下代码行的值，注意，这里的topic我使用的是airconditionertopic，请在AWS IoT 中publish 消息的时候相应的修改topic
+char wifi_ssid[]       = "your ssid";
+char wifi_password[]   = "you wifi password";
+char aws_endpoint[]    = "xxxxxx.iot.ap-northeast-1.amazonaws.com";
+char aws_key[]         = "aws IAM access key";
+char aws_secret[]      = "aws IAM secret access key";
+char aws_region[]      = "ap-northeast-1";
+const char* aws_topic  = "airconditionertopic"; // set topic, publish message to this topic
+
+
