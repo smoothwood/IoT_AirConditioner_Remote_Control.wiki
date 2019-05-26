@@ -45,8 +45,7 @@ MQTT被广泛使用在物联网通信中，我们这个项目就是使用MQTT让
 * arduinoWebSockets：https://github.com/Links2004/arduinoWebSockets
 * PubSubClient ：https://github.com/knolleary/pubsubclient
 * aws-mqtt-websockets：https://github.com/odelot/aws-mqtt-websockets
-安装方式为在git hub中下载这几个库的zip包，如下图：
-![](https://github.com/smoothwood/IoT_AirConditioner_Remote_Control/blob/master/img/download_library.jpg)
+安装方式为在git hub中下载这几个库的zip包
 然后回到Arduino IDE->Sketch->Include Library->Add ZIP Library... 选择你刚刚下载的zip文件，库就安装好了。请依照这个步骤，安装上面的4个库。
 2. 在Arduino IDE 中新建一个文件esp12e-aws-iot.uno，然后将Arduino IDE->File->Examples->aws-mqtt-websockets-master->aws-mqtt-websockets-example-pubsubclient中的代码拷贝到这个文件，然后用上面11， 12步中记录的值替换以下代码中的值：
 
